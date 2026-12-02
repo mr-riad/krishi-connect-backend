@@ -34,12 +34,13 @@ app = FastAPI(
 )
 
 origins = [o.strip() for o in settings.cors_origins.split(",")]
+# NOTE: allow_credentials=True is incompatible with allow_origins=["*"].
+# For the admin panel (same-origin or localhost), drop credentials flag.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
-    allow_credentials=True,
 )
 
 # ── Register all API routers (must come BEFORE any app.mount()) ──────────────

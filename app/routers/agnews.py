@@ -236,6 +236,6 @@ def delete_news(
     doc = store.get("ag_news", news_id)
     if not doc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "News item not found")
-    if doc["created_by"] != user.uid:
+    if doc["created_by"] != user.uid and user.role != "admin":
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Only the author can delete this news item")
     store.delete("ag_news", news_id)

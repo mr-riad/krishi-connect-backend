@@ -180,6 +180,6 @@ def delete_machinery(
     doc = store.get("machinery", machinery_id)
     if not doc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Machinery entry not found")
-    if doc["posted_by"] != user.uid:
+    if doc["posted_by"] != user.uid and user.role != "admin":
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Only the owner can delete this entry")
     store.delete("machinery", machinery_id)
